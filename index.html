@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Frontend</title>
+</head>
+<body>
+
+<h1>Frontend calling Backend</h1>
+<p id="result">Loading...</p>
+
+<script>
+  // USE DEPLOYED BACKEND URL HERE
+  const BACKEND_URL = " https://project-day-18-backend.onrender.com";
+
+  fetch(BACKEND_URL)
+    .then(res => res.json())
+    .then(data => {
+      document.getElementById("result").innerText =
+        data ? data.text : "No data";
+    })
+    .catch(err => {
+      document.getElementById("result").innerText = "Error";
+      console.error(err);
+    });
+</script>
+
+</body>
+</html>
